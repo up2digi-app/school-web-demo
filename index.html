@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="UP2 Islamic School - Sekolah Islam modern premium dengan kurikulum akademik unggulan, pendidikan karakter Islami, dan fasilitas future-ready.">
+    <title>UP2 Islamic School - Membangun Generasi Islami, Cerdas & Berkarakter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            50: '#f4f6f8',
+                            100: '#e4ebf1',
+                            500: '#64748b',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a', // Dark Navy
+                        },
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            400: '#34d399',
+                            500: '#10b981', // Emerald Green
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b', // Gold Accent
+                            600: '#d97706',
+                        },
+                        beige: {
+                            50: '#fdfbf7', // Soft Beige
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(15, 23, 42, 0.06)',
+                        'glow-emerald': '0 0 20px rgba(16, 185, 129, 0.3)',
+                        'glow-gold': '0 0 15px rgba(245, 158, 11, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base & Glassmorphism */
+        body { background-color: #fdfbf7; }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+            transition: all 0.4s ease;
+        }
+        .glass-nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: var(--tw-shadow-glass);
+        }
+
+        /* Nav Link Underline */
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #10b981;
+            transition: width 0.3s ease-in-out;
+            border-radius: 2px;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Animations */
+        .wa-float { animation: bounce-slight 3s infinite ease-in-out; }
+        @keyframes bounce-slight {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float-slow { animation: float 6s ease-in-out infinite; }
+        .animate-float-delayed { animation: float 6s ease-in-out infinite; animation-delay: 3s; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        
+        .play-btn-pulse {
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse-play 2s infinite;
+        }
+        @keyframes pulse-play {
+            70% { box-shadow: 0 0 0 20px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* Gradients */
+        .bg-islamic-gradient {
+            background: linear-gradient(135deg, #fdfbf7 0%, #ecfdf5 50%, #f0f5f9 100%);
+        }
+        .text-gradient-emerald {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Accordion Logistics */
+        .faq-content, .mobile-sub-menu {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out, margin 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .faq-content.open, .mobile-sub-menu.open {
+            max-height: 500px;
+            opacity: 1;
+            margin-top: 0.5rem;
+        }
+        .faq-icon.open, .mobile-dropdown-icon.open { transform: rotate(180deg); }
+        
+        /* SPA System */
+        .page-view { display: none; opacity: 0; transition: opacity 0.3s ease-in-out; }
+        .page-view.active { display: block; opacity: 1; }
+
+        /* Pattern Overlay */
+        .islamic-pattern {
+            background-image: radial-gradient(#10b981 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.05;
+        }
+    </style>
+    <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body class="font-sans text-slate-600 antialiased selection:bg-emerald-200 selection:text-navy-900 overflow-x-hidden">
+
+    <!-- ================= 1. STICKY NAVBAR ================= -->
+    <nav id="navbar" class="fixed w-full z-[100] glass-nav transition-all duration-400 py-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center transition-all duration-300">
+                <!-- Brand Logo -->
+                <div class="flex items-center">
+                    <a href="#" class="flex-shrink-0 flex items-center gap-2 group">
+                        <div class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-emerald-700 text-white rounded-xl flex items-center justify-center font-bold text-lg shadow-glow-emerald group-hover:scale-105 transition-transform duration-300">
+                            <i class="fas fa-book-reader"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-extrabold text-lg tracking-tight text-navy-900 leading-none">
+                                UP2 <span class="font-light text-emerald-600">Islamic School</span>
+                            </span>
+                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">Education Premium</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-6 xl:space-x-8">
+                    <a href="#beranda" class="nav-link text-sm text-navy-900 hover:text-emerald-600 font-semibold transition-colors">Beranda</a>
+                    <a href="#tentang" class="nav-link text-sm text-navy-900 hover:text-emerald-600 font-semibold transition-colors">Tentang</a>
+                    <a href="#program" class="nav-link text-sm text-navy-900 hover:text-emerald-600 font-semibold transition-colors">Program</a>
+                    <a href="#fasilitas" class="nav-link text-sm text-navy-900 hover:text-emerald-600 font-semibold transition-colors">Fasilitas</a>
+                    <a href="#biaya" class="nav-link text-sm text-navy-900 hover:text-emerald-600 font-semibold transition-colors">Biaya</a>
+                    <a href="#galeri" class="nav-link text-sm text-navy-900 hover:text-emerald-600 font-semibold transition-colors">Galeri</a>
+                    
+                    <div class="pl-4 border-l border-slate-200">
+                        <a href="#ppdb" class="inline-flex items-center justify-center px-6 py-2.5 border border-transparent text-sm font-bold rounded-full text-white bg-navy-900 hover:bg-emerald-600 transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 group">
+                            Daftar PPDB <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-navy-900 hover:text-emerald-600 focus:outline-none p-2 transition-colors">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Accordion Improved) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-xl border-t border-slate-100 absolute w-full shadow-2xl pb-6 top-full left-0 max-h-[80vh] overflow-y-auto">
+            <div class="px-4 pt-4 space-y-1">
+                <a href="#beranda" class="block px-4 py-3 text-base font-semibold text-navy-900 hover:bg-emerald-50 hover:text-emerald-600 rounded-xl">Beranda</a>
+                <a href="#tentang" class="block px-4 py-3 text-base font-semibold text-navy-900 hover:bg-emerald-50 hover:text-emerald-600 rounded-xl">Tentang Sekolah</a>
+                
+                <!-- Accordion Program -->
+                <div>
+                    <button class="mobile-dropdown-btn flex justify-between items-center w-full px-4 py-3 text-base font-semibold text-navy-900 hover:bg-emerald-50 rounded-xl transition-colors">
+                        Program Pendidikan <i class="fas fa-chevron-down text-sm text-slate-400 mobile-dropdown-icon"></i>
+                    </button>
+                    <div class="mobile-sub-menu pl-4 pr-4">
+                        <a href="#program" class="block px-4 py-2 text-sm text-slate-600 hover:text-emerald-600">Tahfidz Al-Qur'an</a>
+                        <a href="#program" class="block px-4 py-2 text-sm text-slate-600 hover:text-emerald-600">Smart STEM Class</a>
+                        <a href="#program" class="block px-4 py-2 text-sm text-slate-600 hover:text-emerald-600">Bilingual Environment</a>
+                        <a href="#program" class="block px-4 py-2 text-sm text-slate-600 hover:text-emerald-600">Islamic Boarding</a>
+                    </div>
+                </div>
+
+                <!-- Accordion Info PPDB -->
+                <div>
+                    <button class="mobile-dropdown-btn flex justify-between items-center w-full px-4 py-3 text-base font-semibold text-navy-900 hover:bg-emerald-50 rounded-xl transition-colors">
+                        Informasi PPDB <i class="fas fa-chevron-down text-sm text-slate-400 mobile-dropdown-icon"></i>
+                    </button>
+                    <div class="mobile-sub-menu pl-4 pr-4">
+                        <a href="#biaya" class="block px-4 py-2 text-sm text-slate-600 hover:text-emerald-600">Program & Biaya</a>
+                        <a href="#alur-ppdb" class="block px-4 py-2 text-sm text-slate-600 hover:text-emerald-600">Alur Pendaftaran</a>
+                        <a href="#faq" class="block px-4 py-2 text-sm text-slate-600 hover:text-emerald-600">FAQ</a>
+                    </div>
+                </div>
+
+                <a href="#fasilitas" class="block px-4 py-3 text-base font-semibold text-navy-900 hover:bg-emerald-50 hover:text-emerald-600 rounded-xl">Fasilitas & Lokasi</a>
+                <a href="#galeri" class="block px-4 py-3 text-base font-semibold text-navy-900 hover:bg-emerald-50 hover:text-emerald-600 rounded-xl">Galeri Kegiatan</a>
+                
+                <div class="pt-4 px-2">
+                    <a href="#ppdb" class="block text-center w-full py-3 text-base font-bold text-white bg-navy-900 hover:bg-emerald-600 rounded-xl shadow-md transition-colors">Daftar PPDB Sekarang</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="w-full relative">
+
+        <!-- ================= 2. HERO HOMEPAGE ================= -->
+        <div id="view-home" class="page-view active w-full">
+        
+        <section id="beranda" class="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden bg-islamic-gradient border-b border-slate-100">
+            <!-- Background Elements -->
+            <div class="absolute inset-0 islamic-pattern z-0"></div>
+            <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+                <div class="absolute -top-32 -right-32 w-[40rem] h-[40rem] bg-emerald-200/30 rounded-full blur-[100px]"></div>
+                <div class="absolute bottom-0 -left-20 w-[30rem] h-[30rem] bg-sky-200/20 rounded-full blur-[100px]"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="lg:grid lg:grid-cols-12 lg:gap-16 items-center">
+                    
+                    <!-- Left: Typography -->
+                    <div class="sm:text-center md:max-w-2xl md:mx-auto lg:col-span-6 lg:text-left">
+                        <p class="text-[10px] md:text-xs text-emerald-600 font-extrabold uppercase tracking-[0.2em] mb-4 opacity-90">
+                            Demo Template Website Sekolah - UP2WebKit
+                        </p>
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-navy-900 font-bold text-xs mb-6 uppercase tracking-widest border border-slate-200 shadow-sm">
+                            <i class="fas fa-award text-gold-500"></i> Akreditasi A (Unggul)
+                        </div>
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-navy-900 tracking-tight leading-[1.15]">
+                            Membangun Generasi Islami, <br>
+                            <span class="text-gradient-emerald">Cerdas & Berkarakter</span>
+                        </h1>
+                        <p class="mt-6 text-base text-slate-600 sm:text-lg lg:text-xl lg:max-w-lg leading-relaxed">
+                            Sekolah Islam modern dengan kurikulum akademik unggulan, pendidikan karakter Islami, dan lingkungan belajar yang nyaman serta *future-ready*.
+                        </p>
+                        
+                        <div class="mt-10 sm:max-w-lg sm:mx-auto sm:text-center lg:text-left flex flex-col sm:flex-row gap-4">
+                            <a href="#ppdb" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-bold rounded-full text-white bg-emerald-600 hover:bg-emerald-700 transition-all shadow-[0_8px_25px_rgba(16,185,129,0.3)] transform hover:-translate-y-1">
+                                Daftar PPDB 2026
+                            </a>
+                            <a href="#program" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-bold rounded-full text-navy-900 bg-white border border-slate-200 hover:border-emerald-300 hover:text-emerald-600 transition-all shadow-sm hover:shadow-md">
+                                Lihat Program <i class="fas fa-chevron-right ml-2 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Visual & Floating Cards -->
+                    <div class="mt-16 relative sm:max-w-lg sm:mx-auto lg:mt-0 lg:max-w-none lg:mx-0 lg:col-span-6 lg:flex lg:items-center">
+                        <div class="relative mx-auto w-full lg:max-w-md">
+                            <!-- Main Image -->
+                            <div class="relative z-10 rounded-[2.5rem] rounded-tr-[6rem] rounded-bl-[6rem] overflow-hidden shadow-[0_20px_50px_rgba(15,23,42,0.1)] group border-4 border-white">
+                                <img class="w-full h-full object-cover aspect-[4/5] group-hover:scale-105 transition-transform duration-1000" src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80" alt="Students in class">
+                                <div class="absolute inset-0 bg-gradient-to-t from-navy-900/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            </div>
+                            
+                            <!-- Floating Card 1 -->
+                            <div class="absolute top-12 -left-6 sm:-left-12 glass-card p-4 rounded-2xl hidden sm:flex items-center gap-3 animate-float-slow z-20">
+                                <div class="w-10 h-10 bg-white text-emerald-500 rounded-full flex items-center justify-center shadow-md border border-slate-100">
+                                    <i class="fas fa-users text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-extrabold text-navy-900 leading-tight">1000+</p>
+                                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Siswa Aktif</p>
+                                </div>
+                            </div>
+
+                            <!-- Floating Card 2 -->
+                            <div class="absolute bottom-20 -right-4 sm:-right-8 glass-card p-4 rounded-2xl hidden sm:flex items-center gap-3 animate-float-delayed z-20">
+                                <div class="w-10 h-10 bg-emerald-500 text-white rounded-full flex items-center justify-center shadow-glow-emerald">
+                                    <i class="fas fa-chalkboard-teacher text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Smart Islamic</p>
+                                    <p class="text-sm font-extrabold text-navy-900 leading-tight">Education</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3. TENTANG SEKOLAH ================= -->
+        <section id="tentang" class="py-24 bg-white relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                    
+                    <!-- Left: Images -->
+                    <div class="relative mb-12 lg:mb-0 group">
+                        <div class="absolute -inset-2 bg-gradient-to-r from-emerald-100 to-sky-100 rounded-[2.5rem] blur opacity-50 group-hover:opacity-70 transition duration-1000"></div>
+                        <div class="relative rounded-[2.5rem] overflow-hidden shadow-xl border-4 border-white aspect-square lg:aspect-[4/5]">
+                            <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80" alt="School Building" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+                        </div>
+                        <!-- Badge -->
+                        <div class="absolute bottom-8 left-8 bg-white/95 backdrop-blur-md px-6 py-4 rounded-2xl shadow-lg border border-slate-100">
+                            <div class="flex items-center gap-2 mb-1">
+                                <i class="fas fa-history text-gold-500 text-xl"></i>
+                                <span class="font-extrabold text-navy-900 text-lg">Sejak 2012</span>
+                            </div>
+                            <p class="text-xs text-slate-500">Mencetak generasi rabbani berprestasi.</p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Content -->
+                    <div>
+                        <span class="text-emerald-600 font-bold tracking-widest text-sm uppercase mb-3 block">Profil Institusi</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-navy-900 mb-6 tracking-tight">Tentang UP2 Islamic School</h2>
+                        <p class="text-slate-600 text-lg mb-6 leading-relaxed">Berdiri sebagai respon atas kebutuhan pendidikan yang seimbang, kami mengintegrasikan <strong>Kurikulum Nasional berkualitas tinggi</strong> dengan <strong>Pendidikan Karakter Islami yang kuat.</strong></p>
+                        <p class="text-slate-500 text-base mb-10 leading-relaxed">Fokus kami bukan hanya pada kecerdasan akademik, melainkan pada pembentukan adab, akhlak mulia, hafalan Al-Qur'an, dan kesiapan teknologi (Digital Literacy) agar siswa siap menghadapi tantangan global dengan pondasi iman yang kokoh.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mr-4 border border-emerald-100">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy-900 text-lg">Visi</h4>
+                                    <p class="text-slate-500 text-sm mt-1 leading-relaxed">Menjadi institusi pendidikan Islam terdepan yang melahirkan pemimpin masa depan berakhlak Al-Qur'an, berwawasan global, dan melek teknologi.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-xl mr-4 border border-sky-100">
+                                    <i class="fas fa-bullseye"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy-900 text-lg">Misi</h4>
+                                    <ul class="text-slate-500 text-sm mt-1 leading-relaxed list-disc pl-4 space-y-1">
+                                        <li>Menerapkan metode pembelajaran *Active & Blended Learning*.</li>
+                                        <li>Mengintensifkan program Tahfidz dan pemahaman Bahasa Arab.</li>
+                                        <li>Mengembangkan potensi dan minat bakat siswa secara holistik.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3.5 SCHOOL PROFILE VIDEO ================= -->
+        <section class="py-24 bg-navy-900 relative overflow-hidden">
+            <div class="absolute inset-0 islamic-pattern opacity-10"></div>
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-10">
+                    <span class="text-gold-500 font-bold tracking-widest text-sm uppercase mb-3 block">Documentary</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">School Profile Video</h2>
+                </div>
+
+                <div class="relative rounded-[2rem] overflow-hidden aspect-video shadow-[0_20px_50px_rgba(0,0,0,0.5)] group cursor-pointer border border-slate-700">
+                    <!-- Thumbnail -->
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80" alt="Video Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-80">
+                    
+                    <!-- Overlay -->
+                    <div class="absolute inset-0 bg-navy-900/40 group-hover:bg-navy-900/20 transition-colors duration-300"></div>
+                    
+                    <!-- Play Button -->
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                        <div class="w-20 h-20 md:w-24 md:h-24 bg-emerald-500 text-white rounded-full flex items-center justify-center text-3xl md:text-4xl pl-2 shadow-lg play-btn-pulse transition-transform duration-300 group-hover:scale-110">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 4. PROGRAM UNGGULAN ================= -->
+        <section id="program" class="py-24 bg-slate-50 border-t border-slate-200 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-emerald-600 font-bold tracking-widest text-sm uppercase mb-3 block">Kurikulum & Pembelajaran</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-navy-900 tracking-tight mb-4">Program Unggulan Kami</h2>
+                    <p class="text-slate-500 text-lg">Pendekatan holistik yang dirancang untuk mengoptimalkan potensi setiap siswa dari berbagai aspek.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="bg-white rounded-3xl p-8 border border-slate-100 hover:border-emerald-200 hover:shadow-[0_15px_40px_rgba(16,185,129,0.08)] transition-all duration-300 group">
+                        <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300">
+                            <i class="fas fa-quran"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-3">Tahfidz Al-Qur'an</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-4">Target hafalan bertahap bersertifikat dengan metode talaqqi dan tahsin yang menyenangkan, dipandu ustadz/ustadzah hafizh.</p>
+                        <a href="#" class="text-emerald-600 text-sm font-bold flex items-center group-hover:text-emerald-700">Pelajari Detail <i class="fas fa-arrow-right ml-2 text-xs"></i></a>
+                    </div>
+                    
+                    <!-- Card 2 -->
+                    <div class="bg-white rounded-3xl p-8 border border-slate-100 hover:border-emerald-200 hover:shadow-[0_15px_40px_rgba(16,185,129,0.08)] transition-all duration-300 group">
+                        <div class="w-14 h-14 bg-sky-50 text-sky-500 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-sky-500 group-hover:text-white transition-colors duration-300">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-3">Smart STEM Class</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-4">Integrasi Science, Technology, Engineering, & Math (STEM) dengan fasilitas robotik dan coding dasar sejak dini.</p>
+                        <a href="#" class="text-sky-500 text-sm font-bold flex items-center group-hover:text-sky-600">Pelajari Detail <i class="fas fa-arrow-right ml-2 text-xs"></i></a>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white rounded-3xl p-8 border border-slate-100 hover:border-emerald-200 hover:shadow-[0_15px_40px_rgba(16,185,129,0.08)] transition-all duration-300 group">
+                        <div class="w-14 h-14 bg-orange-50 text-orange-500 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-orange-500 group-hover:text-white transition-colors duration-300">
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-3">Bilingual Environment</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-4">Pembiasaan percakapan harian (*Daily Conversation*) menggunakan Bahasa Inggris dan Bahasa Arab di lingkungan sekolah.</p>
+                        <a href="#" class="text-orange-500 text-sm font-bold flex items-center group-hover:text-orange-600">Pelajari Detail <i class="fas fa-arrow-right ml-2 text-xs"></i></a>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="bg-white rounded-3xl p-8 border border-slate-100 hover:border-emerald-200 hover:shadow-[0_15px_40px_rgba(16,185,129,0.08)] transition-all duration-300 group">
+                        <div class="w-14 h-14 bg-purple-50 text-purple-500 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-purple-500 group-hover:text-white transition-colors duration-300">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-3">Character Building</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-4">Pembentukan adab, kemandirian, kedisiplinan, dan *leadership* melalui program LDKS dan *Outing Class* rutin.</p>
+                        <a href="#" class="text-purple-500 text-sm font-bold flex items-center group-hover:text-purple-600">Pelajari Detail <i class="fas fa-arrow-right ml-2 text-xs"></i></a>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="bg-white rounded-3xl p-8 border border-slate-100 hover:border-emerald-200 hover:shadow-[0_15px_40px_rgba(16,185,129,0.08)] transition-all duration-300 group">
+                        <div class="w-14 h-14 bg-rose-50 text-rose-500 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-rose-500 group-hover:text-white transition-colors duration-300">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-3">Digital Learning</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-4">Penggunaan iPad/Chromebook (1-on-1 device) dan Smart Board interaktif di setiap kelas untuk pembelajaran modern.</p>
+                        <a href="#" class="text-rose-500 text-sm font-bold flex items-center group-hover:text-rose-600">Pelajari Detail <i class="fas fa-arrow-right ml-2 text-xs"></i></a>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="bg-white rounded-3xl p-8 border border-slate-100 hover:border-emerald-200 hover:shadow-[0_15px_40px_rgba(16,185,129,0.08)] transition-all duration-300 group">
+                        <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300">
+                            <i class="fas fa-mosque"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-navy-900 mb-3">Islamic Boarding</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-4">Fasilitas asrama putra/putri yang bersih dan modern dengan program ibadah malam dan pembinaan khusus kepesantrenan.</p>
+                        <a href="#" class="text-emerald-600 text-sm font-bold flex items-center group-hover:text-emerald-700">Pelajari Detail <i class="fas fa-arrow-right ml-2 text-xs"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 5. STATISTIK & PRESTASI ================= -->
+        <section class="py-16 bg-navy-900 relative overflow-hidden">
+            <div class="absolute inset-0 islamic-pattern opacity-10"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-slate-700/50">
+                    
+                    <div class="px-4 hover:-translate-y-1 transition-transform duration-300 group">
+                        <div class="text-emerald-400 text-3xl mb-3 group-hover:scale-110 transition-transform"><i class="fas fa-user-graduate"></i></div>
+                        <div class="text-4xl md:text-5xl font-extrabold text-white mb-2">1.2K+</div>
+                        <div class="text-xs md:text-sm text-slate-400 font-bold uppercase tracking-wider">Siswa Aktif</div>
+                    </div>
+                    
+                    <div class="px-4 hover:-translate-y-1 transition-transform duration-300 group">
+                        <div class="text-gold-400 text-3xl mb-3 group-hover:scale-110 transition-transform"><i class="fas fa-trophy"></i></div>
+                        <div class="text-4xl md:text-5xl font-extrabold text-white mb-2">150+</div>
+                        <div class="text-xs md:text-sm text-slate-400 font-bold uppercase tracking-wider">Prestasi Diraih</div>
+                    </div>
+                    
+                    <div class="px-4 hover:-translate-y-1 transition-transform duration-300 group">
+                        <div class="text-sky-400 text-3xl mb-3 group-hover:scale-110 transition-transform"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <div class="text-4xl md:text-5xl font-extrabold text-white mb-2">85+</div>
+                        <div class="text-xs md:text-sm text-slate-400 font-bold uppercase tracking-wider">Guru Tersertifikasi</div>
+                    </div>
+                    
+                    <div class="px-4 hover:-translate-y-1 transition-transform duration-300 group border-r border-slate-700/50 md:border-r-0">
+                        <div class="text-emerald-400 text-3xl mb-3 group-hover:scale-110 transition-transform"><i class="fas fa-quran"></i></div>
+                        <div class="text-4xl md:text-5xl font-extrabold text-white mb-2">30+</div>
+                        <div class="text-xs md:text-sm text-slate-400 font-bold uppercase tracking-wider">Hafizh 30 Juz</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 6. FASILITAS SEKOLAH ================= -->
+        <section id="fasilitas" class="py-24 bg-white border-b border-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                    <div class="max-w-2xl">
+                        <span class="text-emerald-600 font-bold tracking-widest text-sm uppercase mb-3 block">Infrastruktur Modern</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-navy-900 tracking-tight">Fasilitas Pendukung Belajar</h2>
+                    </div>
+                    <a href="#" class="hidden md:inline-flex items-center px-6 py-2.5 bg-slate-50 border border-slate-200 text-navy-900 font-bold rounded-full hover:bg-emerald-50 hover:border-emerald-200 hover:text-emerald-600 transition-colors text-sm">
+                        Lihat Semua Fasilitas <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Facility 1 -->
+                    <div class="rounded-3xl overflow-hidden relative group aspect-[4/3] cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80" alt="Smart Classroom" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 p-6 w-full transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                            <h3 class="text-white font-bold text-xl mb-1">Smart Classroom</h3>
+                            <p class="text-emerald-100 text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Dilengkapi Smart Interactive Board & AC.</p>
+                        </div>
+                    </div>
+                    <!-- Facility 2 -->
+                    <div class="rounded-3xl overflow-hidden relative group aspect-[4/3] cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=600&q=80" alt="Masjid Sekolah" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 p-6 w-full transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                            <h3 class="text-white font-bold text-xl mb-1">Masjid Jami' Sekolah</h3>
+                            <p class="text-emerald-100 text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Pusat ibadah harian berkapasitas 1500 jamaah.</p>
+                        </div>
+                    </div>
+                    <!-- Facility 3 -->
+                    <div class="rounded-3xl overflow-hidden relative group aspect-[4/3] cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="Lab Science" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 p-6 w-full transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                            <h3 class="text-white font-bold text-xl mb-1">Laboratorium Sains</h3>
+                            <p class="text-emerald-100 text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Fasilitas riset standar internasional.</p>
+                        </div>
+                    </div>
+                    <!-- Facility 4 -->
+                    <div class="rounded-3xl overflow-hidden relative group aspect-[4/3] cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=600&q=80" alt="Perpustakaan" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 p-6 w-full transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                            <h3 class="text-white font-bold text-xl mb-1">E-Library Modern</h3>
+                            <p class="text-emerald-100 text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Koleksi buku fisik dan akses jurnal digital.</p>
+                        </div>
+                    </div>
+                    <!-- Facility 5 -->
+                    <div class="rounded-3xl overflow-hidden relative group aspect-[4/3] cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=600&q=80" alt="Sport Center" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-900/90 via-navy-900/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 p-6 w-full transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                            <h3 class="text-white font-bold text-xl mb-1">Indoor Sport Center</h3>
+                            <p class="text-emerald-100 text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Lapangan futsal, basket, dan kolam renang pisah.</p>
+                        </div>
+                    </div>
+                    <!-- Facility 6 -->
+                    <div class="rounded-3xl overflow-hidden relative group aspect-[4/3] cursor-pointer flex items-center justify-center bg-slate-100 border border-slate-200">
+                        <div class="text-center p-6">
+                            <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-plus text-xl"></i>
+                            </div>
+                            <h3 class="text-navy-900 font-bold mb-1">12+ Fasilitas Lainnya</h3>
+                            <span class="text-slate-500 text-xs group-hover:text-emerald-600 transition-colors">Lihat Selengkapnya</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 7. GURU & TENAGA PENGAJAR ================= -->
+        <section id="guru" class="py-24 bg-beige-50 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-emerald-600 font-bold tracking-widest text-sm uppercase mb-3 block">Tenaga Pendidik</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-navy-900 mb-4 tracking-tight">Bertemu Guru Ahli Kami</h2>
+                    <p class="text-slate-500 text-lg">Dibimbing langsung oleh praktisi pendidikan berlisensi, lulusan universitas terbaik dalam dan luar negeri.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Teacher 1 -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-100 text-center hover:-translate-y-2 transition-transform duration-300 shadow-sm hover:shadow-[0_15px_40px_rgba(15,23,42,0.06)] group">
+                        <div class="w-32 h-32 mx-auto rounded-full overflow-hidden mb-5 border-4 border-emerald-50 p-1 relative">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80" alt="Guru" class="w-full h-full object-cover rounded-full group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-1">Ustadz Hasan Al-Banna, Lc., M.A.</h3>
+                        <p class="text-emerald-600 text-xs font-bold mb-3 uppercase tracking-wider">Kepala Program Tahfidz</p>
+                        <p class="text-slate-500 text-xs leading-relaxed mb-4">Alumni Universitas Islam Madinah. Bersanad Qira'at Hafs 'an 'Asim.</p>
+                        <span class="inline-block bg-slate-50 text-slate-500 text-[10px] font-bold px-3 py-1 rounded-md border border-slate-100">10+ Thn Exp</span>
+                    </div>
+
+                    <!-- Teacher 2 -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-100 text-center hover:-translate-y-2 transition-transform duration-300 shadow-sm hover:shadow-[0_15px_40px_rgba(15,23,42,0.06)] group">
+                        <div class="w-32 h-32 mx-auto rounded-full overflow-hidden mb-5 border-4 border-sky-50 p-1 relative">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Guru" class="w-full h-full object-cover rounded-full group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-1">Dr. Siti Aminah, M.Pd.</h3>
+                        <p class="text-sky-500 text-xs font-bold mb-3 uppercase tracking-wider">Koordinator Kurikulum Sains</p>
+                        <p class="text-slate-500 text-xs leading-relaxed mb-4">Pengembang metode Smart STEM dan peraih penghargaan Guru Nasional 2024.</p>
+                        <span class="inline-block bg-slate-50 text-slate-500 text-[10px] font-bold px-3 py-1 rounded-md border border-slate-100">Google Certified Edu</span>
+                    </div>
+
+                    <!-- Teacher 3 -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-100 text-center hover:-translate-y-2 transition-transform duration-300 shadow-sm hover:shadow-[0_15px_40px_rgba(15,23,42,0.06)] group">
+                        <div class="w-32 h-32 mx-auto rounded-full overflow-hidden mb-5 border-4 border-orange-50 p-1 relative">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80" alt="Guru" class="w-full h-full object-cover rounded-full group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-1">Mr. David Anderson, B.Ed.</h3>
+                        <p class="text-orange-500 text-xs font-bold mb-3 uppercase tracking-wider">Native English Teacher</p>
+                        <p class="text-slate-500 text-xs leading-relaxed mb-4">Membangun ekosistem komunikasi bilingual interaktif sehari-hari bagi siswa.</p>
+                        <span class="inline-block bg-slate-50 text-slate-500 text-[10px] font-bold px-3 py-1 rounded-md border border-slate-100">CELTA Certified</span>
+                    </div>
+
+                    <!-- Teacher 4 -->
+                    <div class="bg-white rounded-3xl p-6 border border-slate-100 text-center hover:-translate-y-2 transition-transform duration-300 shadow-sm hover:shadow-[0_15px_40px_rgba(15,23,42,0.06)] group">
+                        <div class="w-32 h-32 mx-auto rounded-full overflow-hidden mb-5 border-4 border-purple-50 p-1 relative bg-emerald-50">
+                            <img src="https://lh3.googleusercontent.com/d/1J2OE0i9tH2kKLEmi7fl8xhVTY7nWlQ2H" alt="Ustadzah Fatimah" class="w-full h-full object-cover rounded-full group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-900 mb-1">Ustadzah Fatimah, S.Psi.</h3>
+                        <p class="text-purple-500 text-xs font-bold mb-3 uppercase tracking-wider">Guru Bimbingan Konseling</p>
+                        <p class="text-slate-500 text-xs leading-relaxed mb-4">Ahli psikologi anak yang fokus pada pengembangan karakter mental dan kedisiplinan Islami.</p>
+                        <span class="inline-block bg-slate-50 text-slate-500 text-[10px] font-bold px-3 py-1 rounded-md border border-slate-100">S.Psi, CHt.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 8. GALERI KEGIATAN ================= -->
+        <section id="galeri" class="py-24 bg-white border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-emerald-600 font-bold tracking-widest text-sm uppercase mb-3 block">Dokumentasi</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-navy-900 tracking-tight mb-4">Galeri Kegiatan Siswa</h2>
+                </div>
+
+                <!-- Masonry Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+                    <div class="col-span-2 row-span-2 rounded-[2rem] overflow-hidden relative group aspect-square">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" alt="Belajar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <span class="text-white font-bold text-lg">Suasana Belajar Smart Classroom</span>
+                        </div>
+                    </div>
+                    <div class="rounded-[1.5rem] overflow-hidden relative group aspect-square">
+                        <img src="https://images.unsplash.com/photo-1511629091441-ee46146481b6?auto=format&fit=crop&w=400&q=80" alt="Lulus" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="rounded-[1.5rem] overflow-hidden relative group aspect-square">
+                        <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=400&q=80" alt="Olahraga" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="col-span-2 rounded-[1.5rem] overflow-hidden relative group aspect-[2/1]">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80" alt="Seminar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-900/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <span class="text-white font-bold">Kegiatan Seminar & Kepemimpinan</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-12 text-center">
+                    <a href="#" class="inline-flex items-center text-emerald-600 hover:text-emerald-700 font-bold transition-colors">
+                        Lihat Semua Album Foto <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ================= 8.5 PROGRAM & BIAYA PENDIDIKAN ================= -->
+        <section id="biaya" class="py-24 bg-beige-50 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-gold-600 font-bold tracking-widest text-sm uppercase mb-3 block">Informasi Akademik</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-navy-900 tracking-tight mb-4">Program & Investasi Pendidikan</h2>
+                    <p class="text-slate-500 text-lg">Investasi terbaik untuk masa depan Ananda. Pendidikan berkualitas dengan biaya yang transparan.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                    <!-- Pricing 1: SD -->
+                    <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-[0_15px_40px_rgba(15,23,42,0.06)] transition-all duration-300 relative group">
+                        <h3 class="text-xl font-bold text-navy-900 mb-1">SD Islam Modern</h3>
+                        <p class="text-xs text-emerald-600 font-bold uppercase tracking-wider mb-6">Full Day School</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-slate-100">
+                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">Biaya Masuk Mulai</p>
+                            <div class="flex items-end gap-1">
+                                <span class="text-3xl font-extrabold text-navy-900">Rp 15 Jt</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-4 text-sm text-slate-600 mb-8">
+                            <li class="flex items-start gap-3"><i class="fas fa-check-circle text-emerald-500 mt-0.5"></i> <span>Pembiasaan Shalat Dhuha & Dzhuhur</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check-circle text-emerald-500 mt-0.5"></i> <span>Target Hafalan 3 Juz</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check-circle text-emerald-500 mt-0.5"></i> <span>Makan Siang & Snack Premium</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check-circle text-emerald-500 mt-0.5"></i> <span>Fasilitas iPad di Kelas</span></li>
+                        </ul>
+                        
+                        <a href="#ppdb" class="block w-full py-3 px-4 bg-slate-50 text-navy-900 border border-slate-200 text-center font-bold rounded-xl hover:bg-emerald-50 hover:border-emerald-200 hover:text-emerald-600 transition-colors">Konsultasi SD</a>
+                    </div>
+
+                    <!-- Pricing 2: SMP (Highlighted) -->
+                    <div class="bg-navy-900 rounded-3xl p-8 border border-navy-800 shadow-[0_20px_50px_rgba(15,23,42,0.2)] transition-all duration-300 relative transform md:-translate-y-4">
+                        <div class="absolute top-0 right-8 transform -translate-y-1/2">
+                            <span class="bg-gold-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-md">Paling Diminati</span>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold text-white mb-1">SMP Boarding School</h3>
+                        <p class="text-xs text-emerald-400 font-bold uppercase tracking-wider mb-6">Asrama Terpadu</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-slate-700">
+                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">Biaya Masuk Mulai</p>
+                            <div class="flex items-end gap-1">
+                                <span class="text-3xl font-extrabold text-white">Rp 25 Jt</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-4 text-sm text-slate-300 mb-8">
+                            <li class="flex items-start gap-3"><i class="fas fa-check-circle text-emerald-400 mt-0.5"></i> <span>Asrama AC Full Fasilitas</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check-circle text-emerald-400 mt-0.5"></i> <span>Target Hafalan 5 Juz & Tahsin</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check-circle text-emerald-400 mt-0.5"></i> <span>Program Native Speaker (Inggris/Arab)</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check-circle text-emerald-400 mt-0.5"></i> <span>Bimbingan Olimpiade Sains Nasional</span></li>
+                        </ul>
+                        
+                        <a href="#ppdb" class="block w-full py-3 px-4 bg-emerald-500 text-white border border-emerald-500 text-center font-bold rounded-xl hover:bg-emerald-600 transition-colors shadow-lg shadow-emerald-500/30">Daftar SMP Sekarang</a>
+                    </div>
+
+                    <!-- Pricing 3: SMA -->
+                    <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-[0_15px_40px_rgba(15,23,42,0.06)] transition-all duration-300 relative group">
+                        <h3 class="text-xl font-bold text-navy-900 mb-1">SMA Smart Islamic</h3>
+                        <p class="text-xs text-emerald-600 font-bold uppercase tracking-wider mb-6">Boarding & Univ Prep</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-slate-100">
+                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">Biaya Masuk Mulai</p>
+                            <div class="flex items-end gap-1">
+                                <span class="text-3xl font-extrabold text-navy-900">Rp 28 Jt</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-4 text-sm text-slate-600 mb-8">
+                            <li class="flex items-start gap-3"><i class="fas fa-check-circle text-emerald-500 mt-0.5"></i> <span>Persiapan UTBK & Kampus Timur Tengah</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check-circle text-emerald-500 mt-0.5"></i> <span>Target Hafalan 10 Juz Mutqin</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check-circle text-emerald-500 mt-0.5"></i> <span>Program Leadership & Edu-Trip</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check-circle text-emerald-500 mt-0.5"></i> <span>Project Based Learning & Riset</span></li>
+                        </ul>
+                        
+                        <a href="#ppdb" class="block w-full py-3 px-4 bg-slate-50 text-navy-900 border border-slate-200 text-center font-bold rounded-xl hover:bg-emerald-50 hover:border-emerald-200 hover:text-emerald-600 transition-colors">Konsultasi SMA</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 8.7 ALUR PENDAFTARAN ================= -->
+        <section id="alur-ppdb" class="py-24 bg-white border-t border-slate-200 relative overflow-hidden">
+            <div class="absolute inset-0 islamic-pattern opacity-[0.03]"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-emerald-600 font-bold tracking-widest text-sm uppercase mb-3 block">Step by Step</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-navy-900 tracking-tight mb-4">Alur Pendaftaran PPDB</h2>
+                    <p class="text-slate-500 text-lg">Proses pendaftaran siswa baru yang mudah, cepat, dan transparan, sepenuhnya terintegrasi secara digital.</p>
+                </div>
+
+                <div class="relative">
+                    <!-- Desktop connecting line -->
+                    <div class="hidden lg:block absolute top-1/2 left-0 w-full h-1 bg-slate-100 -translate-y-1/2 z-0"></div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-4 relative z-10">
+                        <!-- Step 1 -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm text-center relative lg:mt-0 flex flex-col items-center">
+                            <div class="w-12 h-12 bg-navy-900 text-white rounded-full flex items-center justify-center font-bold text-lg mb-4 shadow-md ring-4 ring-white">1</div>
+                            <h4 class="font-bold text-navy-900 mb-2">Isi Formulir Online</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">Buat akun di portal PPDB dan lengkapi data diri calon siswa secara online.</p>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm text-center relative lg:mt-0 flex flex-col items-center">
+                            <div class="w-12 h-12 bg-emerald-500 text-white rounded-full flex items-center justify-center font-bold text-lg mb-4 shadow-md ring-4 ring-white">2</div>
+                            <h4 class="font-bold text-navy-900 mb-2">Verifikasi Data</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">Upload dokumen persuratan, lalu tim panitia akan melakukan verifikasi berkas.</p>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm text-center relative lg:mt-0 flex flex-col items-center">
+                            <div class="w-12 h-12 bg-sky-500 text-white rounded-full flex items-center justify-center font-bold text-lg mb-4 shadow-md ring-4 ring-white">3</div>
+                            <h4 class="font-bold text-navy-900 mb-2">Tes & Wawancara</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">Ikuti tes observasi akademik, tes baca Al-Qur'an, dan wawancara orang tua.</p>
+                        </div>
+                        <!-- Step 4 -->
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm text-center relative lg:mt-0 flex flex-col items-center">
+                            <div class="w-12 h-12 bg-gold-500 text-white rounded-full flex items-center justify-center font-bold text-lg mb-4 shadow-md ring-4 ring-white">4</div>
+                            <h4 class="font-bold text-navy-900 mb-2">Pengumuman Hasil</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">Hasil kelulusan akan diumumkan melalui portal akun dan email orang tua.</p>
+                        </div>
+                        <!-- Step 5 -->
+                        <div class="bg-emerald-50 rounded-2xl p-6 border border-emerald-200 shadow-sm text-center relative lg:mt-0 flex flex-col items-center transform lg:scale-105">
+                            <div class="w-12 h-12 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold text-lg mb-4 shadow-lg ring-4 ring-emerald-50">5</div>
+                            <h4 class="font-bold text-emerald-800 mb-2">Registrasi Ulang</h4>
+                            <p class="text-xs text-emerald-600/80 leading-relaxed">Lakukan pelunasan biaya pendidikan dan pengukuran seragam sekolah.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-12 text-center">
+                    <a href="#ppdb" class="inline-flex items-center text-navy-900 font-bold hover:text-emerald-600 transition-colors">
+                        Lihat Detail Panduan <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 9. BERITA & ARTIKEL ================= -->
+        <section id="berita" class="py-24 bg-slate-50 border-y border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                    <div class="max-w-2xl">
+                        <span class="text-emerald-600 font-bold tracking-widest text-sm uppercase mb-3 block">Pusat Informasi</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-navy-900 tracking-tight">Berita & Artikel Pendidikan</h2>
+                    </div>
+                    <a href="#" class="hidden md:inline-flex items-center text-emerald-600 font-bold hover:text-emerald-700 transition-colors">
+                        Lihat Semua Artikel <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Article 1 -->
+                    <a href="javascript:void(0)" onclick="navigate('article-1')" class="block bg-white rounded-[2rem] p-4 border border-slate-100 shadow-[0_4px_20px_rgba(15,23,42,0.03)] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
+                        <div class="rounded-2xl overflow-hidden mb-5 relative aspect-video">
+                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80" alt="Tips" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-3 left-3 bg-emerald-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">Parenting</div>
+                        </div>
+                        <div class="px-2">
+                            <div class="flex items-center gap-2 mb-3 text-xs text-slate-400 font-medium">
+                                <span class="flex items-center gap-1"><i class="far fa-calendar-alt"></i> 14 Mei 2026</span>
+                                <span>•</span>
+                                <span class="flex items-center gap-1"><i class="far fa-clock"></i> 5 Min Read</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-navy-900 mb-3 group-hover:text-emerald-600 transition-colors line-clamp-2">Tips Cerdas Memilih Sekolah Islam Modern untuk Anak Usia Dini</h3>
+                            <p class="text-sm text-slate-500 line-clamp-2 mb-4">Memilih institusi pendidikan bukan hanya soal fasilitas, tetapi kesesuaian nilai visi sekolah dengan keluarga di rumah.</p>
+                            <span class="text-sm font-bold text-emerald-600 flex items-center group-hover:translate-x-1 transition-transform">Baca Selengkapnya <i class="fas fa-arrow-right ml-2 text-[10px]"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- Article 2 -->
+                    <a href="javascript:void(0)" onclick="navigate('article-2')" class="block bg-white rounded-[2rem] p-4 border border-slate-100 shadow-[0_4px_20px_rgba(15,23,42,0.03)] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
+                        <div class="rounded-2xl overflow-hidden mb-5 relative aspect-video">
+                            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80" alt="Academics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-3 left-3 bg-sky-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">Akademik</div>
+                        </div>
+                        <div class="px-2">
+                            <div class="flex items-center gap-2 mb-3 text-xs text-slate-400 font-medium">
+                                <span class="flex items-center gap-1"><i class="far fa-calendar-alt"></i> 10 Mei 2026</span>
+                                <span>•</span>
+                                <span class="flex items-center gap-1"><i class="far fa-clock"></i> 4 Min Read</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-navy-900 mb-3 group-hover:text-emerald-600 transition-colors line-clamp-2">Mengenal Kurikulum Merdeka & Integrasinya dengan Pendidikan Karakter</h3>
+                            <p class="text-sm text-slate-500 line-clamp-2 mb-4">Penerapan kurikulum merdeka di UP2 Islamic School dipadukan secara inovatif dengan nilai-nilai kepesantrenan.</p>
+                            <span class="text-sm font-bold text-emerald-600 flex items-center group-hover:translate-x-1 transition-transform">Baca Selengkapnya <i class="fas fa-arrow-right ml-2 text-[10px]"></i></span>
+                        </div>
+                    </a>
+
+                    <!-- Article 3 -->
+                    <a href="javascript:void(0)" onclick="navigate('article-3')" class="block bg-white rounded-[2rem] p-4 border border-slate-100 shadow-[0_4px_20px_rgba(15,23,42,0.03)] hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group hidden md:block">
+                        <div class="rounded-2xl overflow-hidden mb-5 relative aspect-video">
+                            <img src="https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?auto=format&fit=crop&w=600&q=80" alt="Robotics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-3 left-3 bg-gold-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">Prestasi</div>
+                        </div>
+                        <div class="px-2">
+                            <div class="flex items-center gap-2 mb-3 text-xs text-slate-400 font-medium">
+                                <span class="flex items-center gap-1"><i class="far fa-calendar-alt"></i> 05 Mei 2026</span>
+                                <span>•</span>
+                                <span class="flex items-center gap-1"><i class="far fa-clock"></i> 3 Min Read</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-navy-900 mb-3 group-hover:text-emerald-600 transition-colors line-clamp-2">Tim Robotik Siswa Berhasil Meraih Emas di Olimpiade Nasional 2026</h3>
+                            <p class="text-sm text-slate-500 line-clamp-2 mb-4">Kebanggaan besar bagi sekolah, delegasi tim robotik berhasil menyingkirkan ratusan peserta lain di ajang bergengsi.</p>
+                            <span class="text-sm font-bold text-emerald-600 flex items-center group-hover:translate-x-1 transition-transform">Baca Selengkapnya <i class="fas fa-arrow-right ml-2 text-[10px]"></i></span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 10. TESTIMONIAL ORANG TUA ================= -->
+        <section class="py-24 bg-white border-b border-slate-100 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-16">
+                    <span class="text-gold-500 font-bold tracking-widest text-sm uppercase mb-3 block">Testimonial & Bukti Nyata</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-navy-900 tracking-tight">Apa Kata Orang Tua Siswa?</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Testi 1 -->
+                    <div class="bg-beige-50 rounded-[2rem] p-8 border border-slate-100 shadow-sm relative flex flex-col">
+                        <div class="text-gold-400 text-sm mb-5"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="text-slate-600 italic text-sm leading-relaxed mb-6 flex-grow">"Alhamdulillah, sejak sekolah di sini hafalan Qur'an anak saya melesat tajam tapi akademik umumnya tetap unggul. Fasilitas sekolahnya juga sangat nyaman dan kekinian."</p>
+                        
+                        <div class="mb-5 inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-100 text-emerald-700 px-3 py-1.5 rounded-md text-[10px] font-bold uppercase tracking-wider w-fit">
+                            <i class="fas fa-medal text-gold-500"></i> Hafizh 10 Juz
+                        </div>
+
+                        <div class="flex items-center pt-5 border-t border-slate-200">
+                            <img src="https://ui-avatars.com/api/?name=Bunda+Sarah&background=d1fae5&color=059669" alt="Avatar" class="w-12 h-12 rounded-full mr-4 border-2 border-white">
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm mb-0.5">Bunda Sarah</h4>
+                                <span class="text-[10px] text-emerald-600 font-bold uppercase tracking-wider"><i class="fas fa-check-circle"></i> Orang Tua Kelas 5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testi 2 -->
+                    <div class="bg-beige-50 rounded-[2rem] p-8 border border-slate-100 shadow-sm relative transform md:-translate-y-4 flex flex-col">
+                        <div class="text-gold-400 text-sm mb-5"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="text-slate-600 italic text-sm leading-relaxed mb-6 flex-grow">"Lingkungan pergaulannya sangat dijaga. Guru-gurunya ramah namun tegas mendidik kedisiplinan. Karakter anak saya jauh lebih mandiri sejak masuk asrama."</p>
+                        
+                        <div class="mb-5 inline-flex items-center gap-1.5 bg-sky-50 border border-sky-100 text-sky-700 px-3 py-1.5 rounded-md text-[10px] font-bold uppercase tracking-wider w-fit">
+                            <i class="fas fa-award text-gold-500"></i> Best Student Award '25
+                        </div>
+
+                        <div class="flex items-center pt-5 border-t border-slate-200">
+                            <img src="https://ui-avatars.com/api/?name=Bapak+Arif&background=e0f2fe&color=0284c7" alt="Avatar" class="w-12 h-12 rounded-full mr-4 border-2 border-white">
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm mb-0.5">Bapak Arif R.</h4>
+                                <span class="text-[10px] text-emerald-600 font-bold uppercase tracking-wider"><i class="fas fa-check-circle"></i> Wali Murid SMP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testi 3 -->
+                    <div class="bg-beige-50 rounded-[2rem] p-8 border border-slate-100 shadow-sm relative flex flex-col">
+                        <div class="text-gold-400 text-sm mb-5"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                        <p class="text-slate-600 italic text-sm leading-relaxed mb-6 flex-grow">"Metode bilingual dan fasilitas Smart STEM sangat membantu anak saya menjuarai lomba tingkat nasional. Lulusan sini terbukti siap bersaing secara global."</p>
+                        
+                        <div class="mb-5 inline-flex items-center gap-1.5 bg-orange-50 border border-orange-100 text-orange-700 px-3 py-1.5 rounded-md text-[10px] font-bold uppercase tracking-wider w-fit">
+                            <i class="fas fa-trophy text-gold-500"></i> Juara 1 Olimpiade Nasional
+                        </div>
+
+                        <div class="flex items-center pt-5 border-t border-slate-200">
+                            <img src="https://ui-avatars.com/api/?name=Mama+Diana&background=fef3c7&color=d97706" alt="Avatar" class="w-12 h-12 rounded-full mr-4 border-2 border-white">
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm mb-0.5">Mama Diana</h4>
+                                <span class="text-[10px] text-emerald-600 font-bold uppercase tracking-wider"><i class="fas fa-check-circle"></i> Orang Tua Kelas 12</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 10.5 LOKASI & CAMPUS TOUR ================= -->
+        <section class="py-24 bg-slate-50 border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-emerald-600 font-bold tracking-widest text-sm uppercase mb-3 block">Kunjungan</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-navy-900 tracking-tight">Lokasi & Campus Tour</h2>
+                </div>
+
+                <div class="bg-white rounded-[2.5rem] border border-slate-100 shadow-[0_10px_40px_rgba(15,23,42,0.04)] overflow-hidden flex flex-col lg:flex-row">
+                    <!-- Map Embed -->
+                    <div class="lg:w-1/2 relative min-h-[300px] lg:min-h-[400px] bg-slate-200">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.280145244583!2d106.80415301476906!3d-6.226739995492985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f14d30079f01%3A0x2e74f2341fff266d!2sJakarta%20Selatan!5e0!3m2!1sen!2sid!4v1689230000000!5m2!1sen!2sid" width="100%" height="100%" class="absolute inset-0 w-full h-full object-cover" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    
+                    <!-- Info -->
+                    <div class="lg:w-1/2 p-10 lg:p-12 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold text-navy-900 mb-4">Kompleks Pendidikan UP2</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-8 border-b border-slate-100 pb-8">
+                            Terletak strategis di kawasan yang asri dan kondusif untuk belajar. Area sekolah bebas dari kebisingan jalan raya utama namun sangat mudah diakses oleh transportasi umum maupun kendaraan pribadi.
+                        </p>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center gap-3 text-sm text-slate-600 font-medium">
+                                <div class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"><i class="fas fa-shield-alt"></i></div>
+                                <span>Kawasan One Gate System 24 Jam</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-slate-600 font-medium">
+                                <div class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"><i class="fas fa-tree"></i></div>
+                                <span>Lingkungan Hijau & Asri</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-slate-600 font-medium">
+                                <div class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"><i class="fas fa-bus"></i></div>
+                                <span>Dekat Stasiun MRT & Halte Busway</span>
+                            </div>
+                        </div>
+
+                        <a href="https://wa.link/i8w855" target="_blank" class="inline-flex items-center justify-center px-6 py-3 border border-slate-200 text-sm font-bold rounded-xl text-navy-900 bg-white hover:bg-slate-50 transition-colors shadow-sm w-fit">
+                            <i class="fas fa-map-pin mr-2 text-emerald-500"></i> Buka di Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 11. FAQ ================= -->
+        <section id="faq" class="py-20 bg-white">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-extrabold text-navy-900 tracking-tight">Tanya Jawab Seputar Sekolah</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden transition-colors hover:border-emerald-300">
+                        <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                            <span class="font-bold text-navy-900">Apakah proses PPDB bisa dilakukan secara *online*?</span>
+                            <i class="fas fa-chevron-down text-emerald-500 faq-icon"></i>
+                        </button>
+                        <div class="faq-content px-6 pb-0 text-slate-600 text-sm leading-relaxed">
+                            <p class="pb-5">Tentu saja. Seluruh tahapan mulai dari pengisian formulir, upload dokumen, pembayaran biaya registrasi, hingga tes observasi awal dapat dilakukan 100% *online* melalui portal PPDB kami.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden transition-colors hover:border-emerald-300">
+                        <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                            <span class="font-bold text-navy-900">Apakah tersedia sistem *Full Day School* atau *Boarding* (Asrama)?</span>
+                            <i class="fas fa-chevron-down text-emerald-500 faq-icon"></i>
+                        </button>
+                        <div class="faq-content px-6 pb-0 text-slate-600 text-sm leading-relaxed">
+                            <p class="pb-5">Untuk jenjang SD tersedia program *Full Day School* hingga pukul 15.00. Sedangkan untuk jenjang SMP dan SMA, kami mewajibkan sistem *Boarding School* (Asrama Terpadu) untuk memaksimalkan program pembinaan.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden transition-colors hover:border-emerald-300">
+                        <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                            <span class="font-bold text-navy-900">Bagaimana target hafalan Al-Qur'an (Tahfidz) untuk siswa?</span>
+                            <i class="fas fa-chevron-down text-emerald-500 faq-icon"></i>
+                        </button>
+                        <div class="faq-content px-6 pb-0 text-slate-600 text-sm leading-relaxed">
+                            <p class="pb-5">Target kelulusan minimal untuk SD adalah 3 Juz (Juz 30, 29, 28). Untuk SMP 5 Juz, dan SMA 10 Juz. Kami memiliki program *Takhassus* khusus bagi siswa yang ingin mengejar target hafalan 30 Juz Mutqin.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden transition-colors hover:border-emerald-300">
+                        <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                            <span class="font-bold text-navy-900">Apa saja pilihan ekstrakurikuler yang disediakan?</span>
+                            <i class="fas fa-chevron-down text-emerald-500 faq-icon"></i>
+                        </button>
+                        <div class="faq-content px-6 pb-0 text-slate-600 text-sm leading-relaxed">
+                            <p class="pb-5">Tersedia lebih dari 15 ekstrakurikuler, antara lain: Panahan, Berkuda, Futsal, Robotik & Coding, English Club, Arabic Club, Jurnalistik/Broadcasting, dan Seni Beladiri Thifan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 12. CTA PPDB SECTION ================= -->
+        <section id="ppdb" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-navy-900 rounded-[3rem] p-10 md:p-16 text-center relative overflow-hidden shadow-2xl border border-navy-800">
+                    <!-- Background decoration -->
+                    <div class="absolute -top-32 -left-32 w-[30rem] h-[30rem] bg-emerald-500/20 rounded-full blur-[80px] z-0"></div>
+                    <div class="absolute -bottom-32 -right-32 w-[30rem] h-[30rem] bg-sky-500/20 rounded-full blur-[80px] z-0"></div>
+                    <div class="absolute inset-0 islamic-pattern opacity-[0.05] z-0"></div>
+                    
+                    <div class="relative z-10 max-w-3xl mx-auto p-4 md:p-10 rounded-[2.5rem]">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-400/20 border border-gold-400/50 text-gold-400 font-bold text-xs mb-6 uppercase tracking-widest backdrop-blur-sm">
+                            <i class="fas fa-bullhorn"></i> Gelombang 1 Dibuka
+                        </div>
+                        <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-6 tracking-tight">Siap Menjadi Bagian Generasi Islami Masa Depan?</h2>
+                        <p class="text-slate-300 mb-10 leading-relaxed text-lg font-medium">Daftarkan putra-putri Anda sekarang dan wujudkan pendidikan Islami modern terbaik bersama UP2 Islamic School.</p>
+                        
+                        <div class="flex flex-col sm:flex-row justify-center gap-4">
+                            <a href="#" class="px-8 py-4 font-bold rounded-full text-navy-900 bg-white hover:bg-slate-100 shadow-[0_8px_25px_rgba(255,255,255,0.2)] transition-all transform hover:-translate-y-1 text-base">
+                                Daftar PPDB Online <i class="fas fa-arrow-right ml-2 text-emerald-600"></i>
+                            </a>
+                            <a href="https://wa.link/i8w855" target="_blank" class="px-8 py-4 font-bold rounded-full text-white bg-white/10 border border-white/20 hover:bg-white/20 transition-all shadow-sm flex items-center justify-center text-base backdrop-blur-sm">
+                                <i class="fab fa-whatsapp text-emerald-400 mr-2 text-xl"></i> Konsultasi Admin
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        </div> <!-- END FRONT LANDING -->
+
+        <!-- ================= ARTICLE 1 ================= -->
+        <div id="view-article-1" class="page-view w-full bg-slate-50 pt-32 pb-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <button onclick="navigate('home')" class="mb-8 inline-flex items-center text-slate-500 hover:text-emerald-600 font-bold transition-colors bg-white px-4 py-2 rounded-full shadow-sm border border-slate-200">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali ke Beranda
+                </button>
+
+                <div class="mb-8 text-center md:text-left">
+                    <div class="inline-block bg-emerald-500 text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm mb-4">Parenting</div>
+                    <h1 class="text-3xl md:text-5xl font-extrabold text-navy-900 tracking-tight leading-[1.2] mb-6">Tips Cerdas Memilih Sekolah Islam Modern untuk Anak Usia Dini</h1>
+                    
+                    <div class="flex items-center justify-center md:justify-start gap-4 text-sm">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-500"><i class="fas fa-user"></i></div>
+                            <span class="font-bold text-navy-900">Tim Redaksi UP2</span>
+                        </div>
+                        <span class="text-slate-300">•</span>
+                        <span class="text-slate-500 font-medium">14 Mei 2026</span>
+                        <span class="text-slate-300">•</span>
+                        <span class="text-slate-500 font-medium flex items-center gap-1"><i class="far fa-clock"></i> 5 Min Read</span>
+                    </div>
+                </div>
+
+                <div class="w-full aspect-video rounded-[2.5rem] overflow-hidden shadow-lg border-4 border-white mb-10">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80" alt="Parenting" class="w-full h-full object-cover">
+                </div>
+
+                <div class="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-slate-200">
+                    <div class="prose prose-lg prose-emerald max-w-none text-slate-600">
+                        <p class="lead text-xl text-slate-500 mb-8 font-medium">Memilih institusi pendidikan bukan hanya soal fasilitas fisik, tetapi kesesuaian nilai visi misi sekolah dengan kebiasaan dan ajaran di lingkungan keluarga.</p>
+                        
+                        <h3 class="text-2xl font-bold text-navy-900 mb-4 mt-8">1. Perhatikan Kurikulum & Pendidikan Karakter</h3>
+                        <p class="mb-6">Sekolah Islam modern harus mampu menyeimbangkan kurikulum nasional dengan kurikulum agama. Pastikan sekolah memiliki program pendidikan karakter yang jelas, seperti pembiasaan shalat Dhuha, dzikir pagi, dan adab harian.</p>
+
+                        <h3 class="text-2xl font-bold text-navy-900 mb-4 mt-8">2. Kualitas Tenaga Pendidik (Guru)</h3>
+                        <p class="mb-6">Guru adalah figur sentral. Di UP2 Islamic School, kami memastikan seluruh tenaga pendidik tersertifikasi, ramah anak, dan mampu menjadi teladan yang baik dari segi akhlak maupun akademik.</p>
+
+                        <h3 class="text-2xl font-bold text-navy-900 mb-4 mt-8">3. Fasilitas & Teknologi (Future-Ready)</h3>
+                        <p class="mb-8">Anak-anak kita lahir di era digital. Memilih sekolah yang mengintegrasikan teknologi secara sehat (seperti penggunaan iPad untuk Digital Learning dan Smart Board) akan melatih mereka bijak berteknologi sejak dini.</p>
+
+                        <div class="bg-emerald-50 p-6 rounded-2xl border border-emerald-100 my-8">
+                            <h4 class="font-bold text-navy-900 flex items-center gap-2 mb-2"><i class="fas fa-lightbulb text-emerald-500"></i> Kesimpulan</h4>
+                            <p class="text-sm m-0 text-emerald-800">Jangan ragu untuk melakukan <em>School Tour</em> bersama anak agar mereka bisa merasakan langsung suasana dan kenyamanan di lingkungan calon sekolahnya.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= ARTICLE 2 ================= -->
+        <div id="view-article-2" class="page-view w-full bg-slate-50 pt-32 pb-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <button onclick="navigate('home')" class="mb-8 inline-flex items-center text-slate-500 hover:text-emerald-600 font-bold transition-colors bg-white px-4 py-2 rounded-full shadow-sm border border-slate-200">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali ke Beranda
+                </button>
+
+                <div class="mb-8 text-center md:text-left">
+                    <div class="inline-block bg-sky-500 text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm mb-4">Akademik</div>
+                    <h1 class="text-3xl md:text-5xl font-extrabold text-navy-900 tracking-tight leading-[1.2] mb-6">Mengenal Kurikulum Merdeka & Integrasinya dengan Pendidikan Karakter</h1>
+                    
+                    <div class="flex items-center justify-center md:justify-start gap-4 text-sm">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-500"><i class="fas fa-user"></i></div>
+                            <span class="font-bold text-navy-900">Dr. Siti Aminah, M.Pd.</span>
+                        </div>
+                        <span class="text-slate-300">•</span>
+                        <span class="text-slate-500 font-medium">10 Mei 2026</span>
+                        <span class="text-slate-300">•</span>
+                        <span class="text-slate-500 font-medium flex items-center gap-1"><i class="far fa-clock"></i> 4 Min Read</span>
+                    </div>
+                </div>
+
+                <div class="w-full aspect-video rounded-[2.5rem] overflow-hidden shadow-lg border-4 border-white mb-10">
+                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1200&q=80" alt="Akademik" class="w-full h-full object-cover">
+                </div>
+
+                <div class="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-slate-200">
+                    <div class="prose prose-lg prose-emerald max-w-none text-slate-600">
+                        <p class="lead text-xl text-slate-500 mb-8 font-medium">Penerapan kurikulum merdeka di UP2 Islamic School dipadukan secara inovatif dengan nilai-nilai kepesantrenan dan pembentukan karakter generasi Qur'ani.</p>
+                        
+                        <h3 class="text-2xl font-bold text-navy-900 mb-4 mt-8">Konsep Project Based Learning Berbasis Islami</h3>
+                        <p class="mb-6">Berbeda dengan sekolah reguler, proyek pembelajaran (Project Based Learning) yang kami terapkan selalu memiliki muatan spiritual. Misalnya, proyek sains mengenai ekosistem lingkungan langsung dikaitkan dengan ayat Al-Qur'an tentang menjaga kelestarian alam.</p>
+
+                        <h3 class="text-2xl font-bold text-navy-900 mb-4 mt-8">Merdeka Belajar, Disiplin Karakter</h3>
+                        <p class="mb-6">Merdeka belajar bukan berarti bebas tanpa aturan. Justru di sini siswa dilatih untuk bertanggung jawab atas pilihan pembelajarannya sendiri, menumbuhkan jiwa *leadership*, namun tetap dibatasi oleh adab Islami dan nilai kedisiplinan sekolah.</p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= ARTICLE 3 ================= -->
+        <div id="view-article-3" class="page-view w-full bg-slate-50 pt-32 pb-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <button onclick="navigate('home')" class="mb-8 inline-flex items-center text-slate-500 hover:text-emerald-600 font-bold transition-colors bg-white px-4 py-2 rounded-full shadow-sm border border-slate-200">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali ke Beranda
+                </button>
+
+                <div class="mb-8 text-center md:text-left">
+                    <div class="inline-block bg-gold-500 text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm mb-4">Prestasi</div>
+                    <h1 class="text-3xl md:text-5xl font-extrabold text-navy-900 tracking-tight leading-[1.2] mb-6">Tim Robotik Siswa Berhasil Meraih Emas di Olimpiade Nasional 2026</h1>
+                    
+                    <div class="flex items-center justify-center md:justify-start gap-4 text-sm">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-500"><i class="fas fa-user"></i></div>
+                            <span class="font-bold text-navy-900">Tim Redaksi UP2</span>
+                        </div>
+                        <span class="text-slate-300">•</span>
+                        <span class="text-slate-500 font-medium">05 Mei 2026</span>
+                        <span class="text-slate-300">•</span>
+                        <span class="text-slate-500 font-medium flex items-center gap-1"><i class="far fa-clock"></i> 3 Min Read</span>
+                    </div>
+                </div>
+
+                <div class="w-full aspect-video rounded-[2.5rem] overflow-hidden shadow-lg border-4 border-white mb-10">
+                    <img src="https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?auto=format&fit=crop&w=1200&q=80" alt="Robotics" class="w-full h-full object-cover">
+                </div>
+
+                <div class="bg-white rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-slate-200">
+                    <div class="prose prose-lg prose-emerald max-w-none text-slate-600">
+                        <p class="lead text-xl text-slate-500 mb-8 font-medium">Kebanggaan besar bagi sekolah, delegasi tim robotik berhasil menyingkirkan ratusan peserta lain di ajang bergengsi Olimpiade Robotik Nasional 2026.</p>
+                        
+                        <p class="mb-6">Berkat dukungan program **Smart STEM Class**, siswa-siswi UP2 Islamic School telah terbiasa memecahkan masalah kompleks melalui *coding* dan perakitan robotik. Kompetisi yang diadakan di Jakarta ini menjadi bukti bahwa anak-anak dengan latar belakang pendidikan agama yang kuat juga bisa mendominasi ranah sains dan teknologi.</p>
+
+                        <p class="mb-6">Robot yang mereka ciptakan adalah prototipe alat pemilah sampah otomatis berbasis AI yang dipuji dewan juri karena orisinalitas ide dan keandalannya dalam beroperasi secara riil.</p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ================= 13. FOOTER ================= -->
+    <footer class="bg-navy-900 text-slate-200 pt-16 pb-8 border-t-[6px] border-emerald-500 relative">
+        <div class="absolute inset-0 islamic-pattern opacity-[0.03]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-8">
+                <!-- Brand Info -->
+                <div class="lg:col-span-4 md:col-span-2 flex flex-col items-start">
+                    <div class="flex items-center gap-2 mb-6 group">
+                        <div class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-emerald-700 text-white rounded-xl flex items-center justify-center font-bold text-lg shadow-glow-emerald shrink-0">
+                            <i class="fas fa-book-reader"></i>
+                        </div>
+                        <span class="font-extrabold text-xl tracking-tight text-white">
+                            UP2 <span class="font-light text-emerald-400">Islamic School</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed max-w-sm mb-8">Pusat pendidikan Islam modern yang mengintegrasikan kurikulum akademik global, adab Islami, dan wawasan digital *future-ready*.</p>
+                    <div class="flex gap-4">
+                        <a href="https://wa.link/i8w855" target="_blank" class="w-10 h-10 rounded-full bg-navy-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-white hover:bg-emerald-500 transition-colors"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-navy-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-white hover:bg-gradient-to-tr hover:from-yellow-400 hover:via-pink-500 hover:to-purple-600 transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-navy-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-white hover:bg-blue-600 transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-navy-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-white hover:bg-red-600 transition-colors"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links 1 -->
+                <div class="lg:col-span-2 md:col-span-1">
+                    <h4 class="text-white font-bold mb-5 text-sm uppercase tracking-widest">Informasi</h4>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li><a href="javascript:void(0)" onclick="navigate('home'); setTimeout(() => scrollToTarget('tentang'), 100);" class="hover:text-emerald-400 transition-colors">Profil Sekolah</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigate('home'); setTimeout(() => scrollToTarget('program'), 100);" class="hover:text-emerald-400 transition-colors">Kurikulum</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigate('home'); setTimeout(() => scrollToTarget('fasilitas'), 100);" class="hover:text-emerald-400 transition-colors">Fasilitas Asrama</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigate('home'); setTimeout(() => scrollToTarget('berita'), 100);" class="hover:text-emerald-400 transition-colors">Berita & Pengumuman</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Karir / Lowongan Guru</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Links 2 -->
+                <div class="lg:col-span-2 md:col-span-1">
+                    <h4 class="text-white font-bold mb-5 text-sm uppercase tracking-widest">Pendaftaran</h4>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li><a href="javascript:void(0)" onclick="navigate('home'); setTimeout(() => scrollToTarget('ppdb'), 100);" class="hover:text-emerald-400 transition-colors">Portal PPDB 2026</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigate('home'); setTimeout(() => scrollToTarget('biaya'), 100);" class="hover:text-emerald-400 transition-colors">Biaya Pendidikan</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigate('home'); setTimeout(() => scrollToTarget('faq'), 100);" class="hover:text-emerald-400 transition-colors">Brosur Digital (PDF)</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigate('home'); setTimeout(() => scrollToTarget('faq'), 100);" class="hover:text-emerald-400 transition-colors">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Footer CTA -->
+                <div class="lg:col-span-4 md:col-span-2 flex flex-col">
+                    <h4 class="text-white font-bold mb-5 text-sm uppercase tracking-widest">Kunjungi Kami</h4>
+                    <ul class="space-y-4 text-sm text-slate-300 flex-grow">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-emerald-500 mt-1 mr-3"></i>
+                            <span>Kompleks Pendidikan UP2<br>Jl. Cendekia Islam No. 99, Jakarta Selatan 12110</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-clock text-emerald-500 mt-1 mr-3"></i>
+                            <div>
+                                <p class="text-white font-medium mb-1">Jam Operasional (Admin)</p>
+                                <p>Senin - Jumat: 08.00 - 15.00</p>
+                                <p>Sabtu: 08.00 - 12.00</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Centered Footer CTA -->
+            <div class="flex justify-center border-b border-slate-700/80 pb-12 mb-10 mt-4">
+                <a href="https://wa.link/i8w855" target="_blank" class="inline-flex items-center justify-center px-10 py-4 bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold rounded-full transition-all shadow-lg shadow-emerald-500/20 group transform hover:-translate-y-1 duration-300">
+                    <i class="far fa-calendar-check mr-2"></i> Jadwalkan Survey Sekolah
+                </a>
+            </div>
+            
+            <!-- Legal Trust Banner -->
+            <div class="w-full text-center mb-8">
+                <p class="text-[10px] md:text-xs text-slate-300 font-bold tracking-[0.15em] sm:tracking-[0.2em] uppercase flex flex-wrap justify-center gap-x-4 gap-y-2">
+                    <span class="whitespace-nowrap"><i class="fas fa-shield-alt text-emerald-500 mr-1"></i> Akreditasi A (Unggul)</span> <span class="hidden sm:inline text-slate-600">•</span> 
+                    <span class="whitespace-nowrap"><i class="fas fa-laptop-code text-emerald-500 mr-1"></i> Smart Islamic Education</span> <span class="hidden sm:inline text-slate-600">•</span> 
+                    <span class="whitespace-nowrap"><i class="fas fa-chalkboard-teacher text-emerald-500 mr-1"></i> Guru 100% Tersertifikasi</span>
+                </p>
+            </div>
+            
+            <!-- Copyright & Branding -->
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left pt-6 border-t border-slate-700/50">
+                <div class="flex flex-col items-center md:items-start gap-1">
+                    <div class="text-xs text-slate-400 font-medium">
+                        &copy; <span id="currentYear">2026</span> UP2 WebKit by UP2 Digi-App. All rights reserved.
+                    </div>
+                    <a href="https://wa.link/i8w855" target="_blank" class="text-[10px] font-bold text-emerald-500 hover:text-emerald-400 hover:underline transition-colors uppercase tracking-widest cursor-pointer">Part of UP2 Digital Ecosystem</a>
+                </div>
+                <div class="text-right">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= 14. FLOATING WHATSAPP ================= -->
+    <div class="fixed bottom-8 right-6 z-[100] flex flex-col items-end gap-2 group">
+        <!-- Tooltip -->
+        <div class="bg-white text-navy-900 text-[10px] font-bold px-3 py-2 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0 relative uppercase tracking-wider border border-slate-100">
+            Chat Admin PPDB
+            <div class="absolute -bottom-1 right-5 w-2 h-2 bg-white rotate-45 border-r border-b border-slate-100"></div>
+        </div>
+        <!-- Button -->
+        <a href="https://wa.link/i8w855" target="_blank" class="bg-emerald-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.4)] hover:bg-emerald-600 transition-all transform hover:scale-110 relative wa-float group-hover:shadow-[0_0_30px_rgba(16,185,129,0.6)] border-2 border-white/50">
+            <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-40 animate-ping"></span>
+            <i class="fab fa-whatsapp text-3xl relative z-10"></i>
+        </a>
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+        // SPA NAVIGATION LOGIC
+        function navigate(pageId) {
+            document.querySelectorAll('.page-view').forEach(el => {
+                el.style.display = 'none';
+                el.classList.remove('active');
+            });
+            const target = document.getElementById('view-' + pageId);
+            if (target) {
+                target.style.display = 'block';
+                setTimeout(() => target.classList.add('active'), 20);
+            }
+            window.scrollTo(0, 0);
+            const mobileMenu = document.getElementById('mobile-menu');
+            if(mobileMenu) mobileMenu.classList.add('hidden');
+        }
+
+        // Mobile Menu Toggle & Accordion
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            var menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Mobile Submenu Accordion
+        const mobileDropdownBtns = document.querySelectorAll('.mobile-dropdown-btn');
+        mobileDropdownBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const subMenu = this.nextElementSibling;
+                const icon = this.querySelector('.mobile-dropdown-icon');
+                subMenu.classList.toggle('open');
+                icon.classList.toggle('open');
+            });
+        });
+
+        // Navbar Scroll Interaction
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('scrolled');
+                nav.classList.remove('py-3');
+            } else {
+                nav.classList.remove('scrolled');
+                nav.classList.add('py-3');
+            }
+        });
+
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                
+                if (!targetId) return;
+                
+                const homeView = document.getElementById('view-home');
+                if (homeView && !homeView.classList.contains('active')) {
+                    navigate('home');
+                    setTimeout(() => {
+                        const targetElement = document.getElementById(targetId);
+                        if (targetElement) {
+                            const y = targetElement.getBoundingClientRect().top + window.scrollY - 80;
+                            window.scrollTo({ top: y, behavior: 'smooth' });
+                        }
+                    }, 100);
+                } else {
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        const y = targetElement.getBoundingClientRect().top + window.scrollY - 80;
+                        window.scrollTo({ top: y, behavior: 'smooth' });
+                    }
+                }
+                
+                const mobileMenu = document.getElementById('mobile-menu');
+                if(mobileMenu) mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // FAQ Accordion Logic
+        const faqButtons = document.querySelectorAll('.faq-btn');
+        faqButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Close all other
+                faqButtons.forEach(otherBtn => {
+                    if (otherBtn !== btn) {
+                        otherBtn.nextElementSibling.classList.remove('open');
+                        otherBtn.querySelector('.faq-icon').classList.remove('open');
+                        otherBtn.classList.remove('text-emerald-600');
+                        otherBtn.querySelector('span').classList.replace('text-emerald-600', 'text-navy-900');
+                    }
+                });
+
+                // Toggle current
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('.faq-icon');
+                const textSpan = this.querySelector('span');
+                
+                content.classList.toggle('open');
+                icon.classList.toggle('open');
+                
+                if (content.classList.contains('open')) {
+                    textSpan.classList.replace('text-navy-900', 'text-emerald-600');
+                } else {
+                    textSpan.classList.replace('text-emerald-600', 'text-navy-900');
+                }
+            });
+        });
+
+        // Update tahun berjalan (current year) secara otomatis
+        const yearElement = document.getElementById('currentYear');
+        if (yearElement) {
+            yearElement.textContent = new Date().getFullYear();
+        }
+    </script>
+</body>
+</html>
